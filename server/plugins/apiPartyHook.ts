@@ -1,5 +1,5 @@
 import { getEnvValue } from '../utils/envUtils';
-import { getTokenValue } from '../utils/tokenStore';
+import { getIgdbApiBaseUrl, getValidIgdbToken } from '../utils/igdbAuth';
 
 export default defineNitroPlugin((nitroApp) => {
 	// Runs before any api-party request
@@ -13,7 +13,7 @@ export default defineNitroPlugin((nitroApp) => {
 
 		// If baseURL is missing/relative, force it from env to avoid local recursion
 		if (!baseURL || baseURL.startsWith('/')) {
-			const configuredBase = process.env.IGDB_API_BASE_URL || getEnvValue('IGDB_API_BASE_URL');
+			const configuredBase = process.env.IGDB_API_BASE_URL || getEnvValue('IGDB_API_BASE_URL') || getIgdbApiBaseUrl();
 			if (configuredBase && /^https?:\/\//i.test(configuredBase)) {
 				ctx.options.baseURL = configuredBase;
 			} else {
@@ -33,7 +33,7 @@ export default defineNitroPlugin((nitroApp) => {
 			}
 		};
 
-		const token = await getTokenValue('IGDB_TOKEN');
+		const token = await getValidIgdbToken();
 		const clientId = process.env.IGDB_CLIENT_ID || getEnvValue('IGDB_CLIENT_ID') || undefined;
 		ensureHeader('Authorization', token ? `Bearer ${token}` : undefined);
 		ensureHeader('Client-ID', clientId);

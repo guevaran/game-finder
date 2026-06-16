@@ -54,10 +54,10 @@ export default defineNuxtConfig({
 	apiParty: {
 		endpoints: {
 			igdb: {
-				url: process.env.IGDB_API_BASE_URL!,
+				url: process.env.IGDB_API_BASE_URL || 'https://api.igdb.com/v4',
 				// Global headers sent with each request
 				headers: {
-					'Client-ID': process.env.IGDB_CLIENT_ID!,
+					'Client-ID': process.env.IGDB_CLIENT_ID || '',
 				},
 			},
 		},
