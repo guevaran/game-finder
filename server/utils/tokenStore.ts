@@ -1,4 +1,7 @@
-type TokenKeys = 'IGDB_TOKEN' | 'IGDB_TOKEN_REFRESHED_DATE';
+type TokenKeys =
+	| 'IGDB_TOKEN'
+	| 'IGDB_TOKEN_REFRESHED_DATE'
+	| 'IGDB_TOKEN_EXPIRES_AT';
 
 type TokenStore = Partial<Record<TokenKeys, string>>;
 

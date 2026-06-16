@@ -23,7 +23,7 @@ Game Finder uses data from [IGDB](https://www.igdb.com/).
 
 ```plaintext
 IGDB_API_BASE_URL="https://api.igdb.com/v4"
-IGDB_TWITCH_AUTH_URL="https://id.twitch.tv/oauth2/token?client_id=<CLIENT_ID>&client_secret=<CLIENT_SECRET>&grant_type=client_credentials"
+IGDB_TWITCH_AUTH_URL="https://id.twitch.tv/oauth2/token"
 IGDB_CLIENT_ID="<IGDB_CLIENT_ID>"
 IGDB_CLIENT_SECRET="<IGDB_CLIENT_SECRET>"
 ```
@@ -56,4 +56,11 @@ bun run dev
 
 ## IGDB Token Refresh
 
-FYI the server/autoRefreshToken.ts script runs on weekly basis while the server is running in order to refresh the access token of IGDB that has an expiration date.
+The server refreshes the IGDB access token at startup, tracks its real expiration, and refreshes it automatically before it expires.
+
+In production, the Docker container must provide these runtime variables:
+
+- `IGDB_API_BASE_URL`
+- `IGDB_TWITCH_AUTH_URL` (optional, defaults to Twitch OAuth token endpoint)
+- `IGDB_CLIENT_ID`
+- `IGDB_CLIENT_SECRET`
